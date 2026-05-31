@@ -1,0 +1,193 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>VinylStore</name>
+    </assembly>
+    <members>
+        <member name="M:vinyl_store.net.api.CustomersEndpoints.MapCustomersEndpoints(Microsoft.AspNetCore.Routing.RouteGroupBuilder)">
+            <summary>
+            Группа endpoint-ов для клиентов и бонусной программы.
+            </summary>
+        </member>
+        <member name="M:vinyl_store.net.api.OrdersEndpoints.MapOrdersEndpoints(Microsoft.AspNetCore.Routing.RouteGroupBuilder)">
+            <summary>
+            Группа endpoint-ов для заказов, списания остатков, бонусов, статусов и чеков.
+            </summary>
+        </member>
+        <member name="M:vinyl_store.net.api.StatsEndpoints.MapStatsEndpoints(Microsoft.AspNetCore.Routing.RouteGroupBuilder)">
+            <summary>
+            Небольшая аналитика по магазину.
+            </summary>
+        </member>
+        <member name="M:vinyl_store.net.api.VinylRecordsEndpoints.MapVinylRecordsEndpoints(Microsoft.AspNetCore.Routing.RouteGroupBuilder)">
+            <summary>
+            Группа endpoint-ов для работы с каталогом виниловых пластинок.
+            </summary>
+        </member>
+        <member name="T:vinyl_store.net.database.DbSeed">
+            <summary>
+            Небольшое стартовое наполнение, чтобы Swagger было удобно проверять сразу после запуска.
+            </summary>
+        </member>
+        <member name="T:vinyl_store.net.database.StoreDbContext">
+            <summary>
+            Контекст базы данных магазина.
+            DbSet-поля соответствуют таблицам PostgreSQL.
+            </summary>
+        </member>
+        <member name="M:vinyl_store.net.database.StoreDbContext.#ctor(Microsoft.EntityFrameworkCore.DbContextOptions{vinyl_store.net.database.StoreDbContext})">
+            <summary>
+            Контекст базы данных магазина.
+            DbSet-поля соответствуют таблицам PostgreSQL.
+            </summary>
+        </member>
+        <member name="T:vinyl_store.net.dto.Mapper">
+            <summary>
+            Простой маппер: превращает внутренние сущности в DTO-ответы API.
+            </summary>
+        </member>
+        <member name="T:vinyl_store.net.model.Customer">
+            <summary>
+            Клиент магазина виниловых пластинок.
+            </summary>
+        </member>
+        <member name="T:vinyl_store.net.model.OrderItem">
+            <summary>
+            Строка заказа: связывает один заказ с одной пластинкой.
+            Quantity нужен, если клиент берёт несколько экземпляров одной пластинки.
+            UnitPrice, RecordTitle и RecordArtist фиксируют снимок данных на момент заказа.
+            </summary>
+        </member>
+        <member name="T:vinyl_store.net.model.OrderStatus">
+            <summary>
+            Статус заказа в магазине виниловых пластинок.
+            Placed — заказ оформлен и пластинки зарезервированы.
+            Purchased — клиент пришёл в магазин, оплатил и забрал пластинки.
+            Cancelled — заказ отменён, пластинки возвращены на склад.
+            </summary>
+        </member>
+        <member name="T:vinyl_store.net.model.ReceiptFile">
+            <summary>
+            Готовый текстовый чек для скачивания.
+            </summary>
+        </member>
+        <member name="T:vinyl_store.net.model.VinylOrder">
+            <summary>
+            Заказ клиента. Состав заказа хранится отдельно в таблице order_items.
+            </summary>
+        </member>
+        <member name="T:vinyl_store.net.model.VinylRecord">
+            <summary>
+            Пластинка в каталоге магазина.
+            Оставлены только поля, которые реально нужны для учебного магазина:
+            релиз, исполнитель, жанр, тип издания, состояние, год выхода, цена и остаток.
+            </summary>
+        </member>
+        <member name="T:vinyl_store.net.services.CustomerService">
+            <summary>
+            Сервис клиентов: CRUD и проверка уникальности email.
+            </summary>
+        </member>
+        <member name="M:vinyl_store.net.services.CustomerService.#ctor(vinyl_store.net.database.StoreDbContext)">
+            <summary>
+            Сервис клиентов: CRUD и проверка уникальности email.
+            </summary>
+        </member>
+        <member name="T:vinyl_store.net.services.LoyaltyService">
+            <summary>
+            Простая программа лояльности: 1 бонус за каждые 100 рублей покупки.
+            </summary>
+        </member>
+        <member name="T:vinyl_store.net.services.OrderService">
+            <summary>
+            Сервис заказов: создание, изменение, подтверждение, отмена, удаление,
+            пересчёт остатков и бонусов.
+            </summary>
+        </member>
+        <member name="M:vinyl_store.net.services.OrderService.#ctor(vinyl_store.net.database.StoreDbContext,vinyl_store.net.interfaces.ILoyaltyService)">
+            <summary>
+            Сервис заказов: создание, изменение, подтверждение, отмена, удаление,
+            пересчёт остатков и бонусов.
+            </summary>
+        </member>
+        <member name="T:vinyl_store.net.services.ReceiptService">
+            <summary>
+            Сервис формирования текстового чека по заказу.
+            </summary>
+        </member>
+        <member name="M:vinyl_store.net.services.ReceiptService.#ctor(vinyl_store.net.database.StoreDbContext)">
+            <summary>
+            Сервис формирования текстового чека по заказу.
+            </summary>
+        </member>
+        <member name="T:vinyl_store.net.services.StoreStatsService">
+            <summary>
+            Небольшая аналитика магазина: группировка каталога по жанрам.
+            </summary>
+        </member>
+        <member name="M:vinyl_store.net.services.StoreStatsService.#ctor(vinyl_store.net.database.StoreDbContext)">
+            <summary>
+            Небольшая аналитика магазина: группировка каталога по жанрам.
+            </summary>
+        </member>
+        <member name="T:vinyl_store.net.services.VinylRecordService">
+            <summary>
+            Сервис каталога: CRUD для виниловых пластинок + простой поиск.
+            </summary>
+        </member>
+        <member name="M:vinyl_store.net.services.VinylRecordService.#ctor(vinyl_store.net.database.StoreDbContext)">
+            <summary>
+            Сервис каталога: CRUD для виниловых пластинок + простой поиск.
+            </summary>
+        </member>
+        <member name="T:Program">
+            <summary>
+            Auto-generated public partial Program class for top-level statement apps.
+            </summary>
+        </member>
+        <member name="M:Microsoft.AspNetCore.OpenApi.Generated.DocumentationCommentIdHelper.CreateDocumentationId(System.Type)">
+            <summary>
+            Generates a documentation comment ID for a type.
+            Example: T:Namespace.Outer+Inner`1 becomes T:Namespace.Outer.Inner`1
+            </summary>
+        </member>
+        <member name="M:Microsoft.AspNetCore.OpenApi.Generated.DocumentationCommentIdHelper.CreateDocumentationId(System.Reflection.PropertyInfo)">
+            <summary>
+            Generates a documentation comment ID for a property.
+            Example: P:Namespace.ContainingType.PropertyName or for an indexer P:Namespace.ContainingType.Item(System.Int32)
+            </summary>
+        </member>
+        <member name="M:Microsoft.AspNetCore.OpenApi.Generated.DocumentationCommentIdHelper.CreateDocumentationId(System.Type,System.String)">
+            <summary>
+            Generates a documentation comment ID for a property given its container type and property name.
+            Example: P:Namespace.ContainingType.PropertyName
+            </summary>
+        </member>
+        <member name="M:Microsoft.AspNetCore.OpenApi.Generated.DocumentationCommentIdHelper.CreateDocumentationId(System.Reflection.MethodInfo)">
+            <summary>
+            Generates a documentation comment ID for a method (or constructor).
+            For example:
+              M:Namespace.ContainingType.MethodName(ParamType1,ParamType2)~ReturnType
+              M:Namespace.ContainingType.#ctor(ParamType)
+            </summary>
+        </member>
+        <member name="M:Microsoft.AspNetCore.OpenApi.Generated.DocumentationCommentIdHelper.GetTypeDocId(System.Type,System.Boolean,System.Boolean)">
+            <summary>
+            Generates a documentation ID string for a type.
+            This method handles nested types (replacing '+' with '.'),
+            generic types, arrays, pointers, by-ref types, and generic parameters.
+            The <paramref name="includeGenericArguments"/> flag controls whether
+            constructed generic type arguments are emitted, while <paramref name="omitGenericArity"/>
+            controls whether the generic arity marker (e.g. "`1") is appended.
+            </summary>
+        </member>
+        <member name="M:Microsoft.AspNetCore.OpenApi.Generated.DocumentationCommentIdHelper.NormalizeDocId(System.String)">
+            <summary>
+            Normalizes a documentation comment ID to match the compiler-style format.
+            Strips the return type suffix for ordinary methods but retains it for conversion operators.
+            </summary>
+            <param name="docId">The documentation comment ID to normalize.</param>
+            <returns>The normalized documentation comment ID.</returns>
+        </member>
+    </members>
+</doc>

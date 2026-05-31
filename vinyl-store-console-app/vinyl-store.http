@@ -1,0 +1,149 @@
+@vinyl_store_HostAddress = http://localhost:5210
+
+### 1) Корень приложения
+GET {{vinyl_store_HostAddress}}/
+Accept: application/json
+
+###
+
+### 2) Каталог пластинок
+GET {{vinyl_store_HostAddress}}/api/records
+Accept: application/json
+
+###
+
+### 3) Поиск по названию или исполнителю
+GET {{vinyl_store_HostAddress}}/api/records?search=blue
+Accept: application/json
+
+###
+
+### 4) Фильтр по жанру
+GET {{vinyl_store_HostAddress}}/api/records?genre=Rock
+Accept: application/json
+
+###
+
+### 5) Получить одну пластинку по id
+GET {{vinyl_store_HostAddress}}/api/records/aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaa1
+Accept: application/json
+
+###
+
+### 6) Добавить новую пластинку
+POST {{vinyl_store_HostAddress}}/api/records
+Content-Type: application/json
+
+{
+  "title": "Discovery",
+  "artist": "Daft Punk",
+  "genre": "Electronic",
+  "pressing": "Reissue 2LP",
+  "condition": "Mint",
+  "releaseYear": 2001,
+  "price": 4800,
+  "stock": 3
+}
+
+###
+
+### 7) Список клиентов
+GET {{vinyl_store_HostAddress}}/api/customers
+Accept: application/json
+
+###
+
+### 8) Получить клиента по id
+GET {{vinyl_store_HostAddress}}/api/customers/bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbb1
+Accept: application/json
+
+###
+
+### 9) Создать клиента
+POST {{vinyl_store_HostAddress}}/api/customers
+Content-Type: application/json
+
+{
+  "fullName": "Алина Соколова",
+  "email": "alina.vinyl@mail.ru",
+  "favoriteGenre": "Electronic"
+}
+
+###
+
+### 10) Создать заказ на две пластинки
+POST {{vinyl_store_HostAddress}}/api/orders
+Content-Type: application/json
+
+{
+  "customerId": "bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbb1",
+  "recordIds": [
+    "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaa1",
+    "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaa3"
+  ],
+  "comment": "Покупатель попросил аккуратную упаковку."
+}
+
+###
+
+### 11) Проверить бонусы клиента после заказа
+GET {{vinyl_store_HostAddress}}/api/customers/bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbb1/loyalty
+Accept: application/json
+
+###
+
+### 12) История заказов конкретного клиента
+GET {{vinyl_store_HostAddress}}/api/customers/bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbb1/orders
+Accept: application/json
+
+###
+
+### 13) История всех заказов
+GET {{vinyl_store_HostAddress}}/api/orders
+Accept: application/json
+
+###
+
+### 14) Подтвердить выкуп заказа — подставьте orderId из ответа POST /api/orders
+POST {{vinyl_store_HostAddress}}/api/orders/{orderId}/purchase
+Accept: application/json
+
+###
+
+### 15) Отменить заказ — подставьте orderId из ответа POST /api/orders
+POST {{vinyl_store_HostAddress}}/api/orders/{orderId}/cancel
+Accept: application/json
+
+###
+
+### 16) Скачать чек по заказу — подставьте orderId из ответа POST /api/orders
+GET {{vinyl_store_HostAddress}}/api/orders/{orderId}/receipt
+Accept: text/plain
+
+###
+
+### 17) Статистика по жанрам
+GET {{vinyl_store_HostAddress}}/api/stats/genres
+Accept: application/json
+
+###
+
+### 18) Пример 404 Not Found
+GET {{vinyl_store_HostAddress}}/api/customers/00000000-0000-0000-0000-000000000000
+Accept: application/json
+
+###
+
+### 19) Пример 400 Bad Request: нехватка остатка на складе
+POST {{vinyl_store_HostAddress}}/api/orders
+Content-Type: application/json
+
+{
+  "customerId": "bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbb1",
+  "recordIds": [
+    "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaa3",
+    "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaa3",
+    "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaa3"
+  ],
+  "comment": "Проверка ошибки нехватки остатка."
+}
